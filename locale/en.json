@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Permanent session delete",
+    "description": "Adds a permanent delete action to each session's sidebar menu through the official Session-menu slot: after one confirmation it removes the session log, archive and pin state, and cached projections. No DOM injection.",
+    "detail": "docs/DETAIL.md"
+  }
+}

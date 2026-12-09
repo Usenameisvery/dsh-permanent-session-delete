@@ -1,0 +1,3 @@
+- insert:
+    - id: permanent-session-delete
+      name: dsh-permanent-session-delete
