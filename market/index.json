@@ -41,9 +41,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1796793600,
+          "publishTimestamp": 1796790896,
           "source": {
-            "type": "npm"
+            "type": "git",
+            "url": "https://github.com/Usenameisvery/dsh-permanent-session-delete",
+            "commit": "36c874d9ff9c280643ed797c4fb2d654786f6a8e"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.1 <0.3.0"
