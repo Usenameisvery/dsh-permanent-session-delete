@@ -35,7 +35,6 @@ differs in implementation:
 - `package.json` declares `dsh.bundle` (patch) and `dsh.client`, with
   `engines.dsh` matching the supported range.
 - The repository is public and carries the `dsh-plugin` topic.
-- The package is also published on npm: `dsh-permanent-session-delete@1.0.0`
-  (delete this line if the PR lands before the npm release).
+- The install source is the repository itself; an npm release may follow separately.
 - Only `data/plugins/Usenameisvery__dsh-permanent-session-delete.yml` is added; no other
   entry is touched.

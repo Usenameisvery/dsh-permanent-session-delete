@@ -1,117 +1,77 @@
 # Publishing runbook
 
-Everything here is prepared; the remaining steps need the account credentials
-listed at the end. Paths are relative to this directory.
+## Done
 
-## 1. Create the GitHub repository
+- GitHub repository: <https://github.com/Usenameisvery/dsh-permanent-session-delete>
+  — public, `dsh-plugin` topic, files at the root.
+- First release commit: `36c874d9ff9c280643ed797c4fb2d654786f6a8e`
+  (the market index pins this commit).
+- GitHub Pages serves the custom plugin index:
+  <https://usenameisvery.github.io/dsh-permanent-session-delete/market/index.json>
+  — validated with `@deepseek-ai/dsh-plugin-market-index`; the icon resolves to
+  `…/market/icons/icon.svg`.
+- The git install spec was verified in a clean DSH home:
+  `dsh plugin --profile gittest add "git+https://github.com/Usenameisvery/dsh-permanent-session-delete.git#36c874d9…"`
+  installed `dsh-permanent-session-delete@1.0.0`.
 
-The marketplace listing is keyed by `owner/repo`, and the entry file is named
-`<owner>__<repo>.yml`. Default repo name: `dsh-permanent-session-delete`.
+## Using the custom index (available now)
 
-- Create a public repo `<owner>/dsh-permanent-session-delete` and put this
-  directory at its root (files at the root, no extra nesting).
-- Add the `dsh-plugin` topic.
-- The repo must be **at least 1 day old** before the awesome-dsh-plugin CI
-  accepts the listing PR. A repository created today can be pushed to and is
-  installable from source immediately, but the PR has to wait.
+In DSH enable **Custom plugin indexes** (experimental) once, then:
+**Plugins → Discover → Add index source** and paste the `index.json` URL above.
+The card installs the pinned commit.
 
-After the repo exists, fill the metadata npm reads:
+## awesome-dsh-plugin listing (dshmarket.com)
 
-```sh
-npm pkg set repository.type=git \
-  repository.url=git+https://github.com/<owner>/dsh-permanent-session-delete.git \
-  homepage=https://github.com/<owner>/dsh-permanent-session-delete#readme
-```
-
-and replace `OWNER` in `market/index.json`, `market/awesome-entry.yml` and
-`market/PR.md`.
-
-## 2. Publish to npm
-
-The package is `dsh-permanent-session-delete@1.0.0` (name verified free on
-2026-12-09). The machine's npm registry is currently the China mirror, which is
-read-only for publishing; publish to the origin registry explicitly:
-
-```sh
-cd dsh-permanent-session-delete
-npm publish --registry https://registry.npmjs.org/
-```
-
-`private` is already removed, `files` lists every runtime file, and
-`npm pack --dry-run` reports 10 files / ~15.5 kB.
-
-First-publish caveat (from the registry's contribution guide): a brand-new
-package can appear with a `0.0.0-stage` placeholder or a tarball that 404s for a
-few minutes. Verify the artifact itself:
-
-```sh
-curl -s https://registry.npmjs.org/dsh-permanent-session-delete \
-  | python3 -c "import json,sys;d=json.load(sys.stdin);v=d['dist-tags']['latest'];print(v, d['versions'][v]['dist']['tarball'])"
-curl -sI "$(…tarball URL…)" | head -1   # expect 200
-```
-
-If the mirror is stale, ask it to refetch:
-
-```sh
-curl -X PUT https://registry.npmmirror.com/dsh-permanent-session-delete/sync
-```
-
-Then verify a clean install (uses the mirror by default):
-
-```sh
-DSH_HOME=$(mktemp -d) dsh plugin --profile pubtest add dsh-permanent-session-delete
-```
-
-## 3. Custom plugin index (Discover) — available once npm is live
-
-`market/` is a format-1 index (validated with
-`@deepseek-ai/dsh-plugin-market-index`). Host it anywhere static:
-
-- GitHub Pages from the repository root: `market/index.json` becomes
-  `https://<owner>.github.io/dsh-permanent-session-delete/market/index.json`
-  and the card icon resolves to `…/market/icons/icon.svg`.
-- Any other static host works the same way; keep `icons/` beside `index.json`.
-
-Then in DSH: **Plugins → Custom plugin indexes** (experimental; enable it
-once) → **Discover → Add index source** → paste the `index.json` URL.
-
-The index's `versions[0].publishTimestamp` is a placeholder; replace it with
-the real npm publish time (Unix seconds) so "Publish date" sorting is correct.
-
-## 4. awesome-dsh-plugin listing (dshmarket.com)
-
-One PR, one file, at most 3 entries:
+One PR, one file, at most 3 entries. The repository must be **at least 1 day
+old** for CI: this repo was created `2026-12-09T04:32:19Z`, so the PR can be
+opened after `2026-12-10T04:32:19Z`.
 
 ```sh
 git clone https://github.com/awesome-dsh-plugin/awesome-dsh-plugin
 cd awesome-dsh-plugin
-cp ../market/awesome-entry.yml data/plugins/<owner>__dsh-permanent-session-delete.yml
+cp ../market/awesome-entry.yml data/plugins/Usenameisvery__dsh-permanent-session-delete.yml
 git checkout -b add-dsh-permanent-session-delete
-git add data/plugins/<owner>__dsh-permanent-session-delete.yml
+git add data/plugins/Usenameisvery__dsh-permanent-session-delete.yml
 git commit -m "Add dsh-permanent-session-delete"
-# push from your fork, open a PR with market/PR.md as the body
+# push to a fork and open a PR with market/PR.md as the body
 ```
 
-CI checks: filename slug matches `url`, `url` is a `https://github.com/owner/repo`
-link, `category` is valid, `description.en` is a single non-empty line, and the
-repo is ≥1 day old with a `dsh.bundle` manifest. A maintainer then reads the
-code against the description. Keep the description to what the plugin does —
-the entry above names the official slot and the removed state, and claims no
-numbers.
+CI checks the filename slug, the `https://github.com/owner/repo` URL, the
+category, that `description.en` is one non-empty line, that the repo declares
+`dsh.bundle`, and the repo age. A maintainer then reads the code against the
+description.
 
-A note on overlap: the registry already lists many forks of
-`dsh-session-delete` (the npm name is taken and 40+ entries carry it). This
-plugin differs in implementation — official menu slot, Host route, no DOM
-injection or shell commands — and the PR body says so; the reviewer decides
-whether that is a distinct entry or a duplicate.
+Overlap note: the registry already lists many forks of `dsh-session-delete`
+(the npm name is taken and 40+ entries carry it). This plugin differs in
+implementation — official menu slot, Host route, no DOM injection or shell
+commands — and the PR body says so; the reviewer decides whether that is a
+distinct entry.
 
-## What is still needed
+## Optional: npm
 
-1. GitHub owner name and the final repo name.
-2. Credentials, without pasting a token into chat:
-   - GitHub: install `gh` and run `gh auth login` (recommended), or create a
-     token file locally and tell me its path;
-   - npm: run `npm login --registry https://registry.npmjs.org` (recommended),
-     or store a publish token in `~/.npmrc` yourself.
-3. Confirmation of the author name for `package.json`/`LICENSE` (currently
-   `sunzheng`) and the license (MIT).
+The package is not on npm yet; the git source installs fine without it. npm is
+recommended by the registry guide because prebuilt installs skip the
+`allowBuilds` step, and the China mirror carries npm packages. To publish,
+log in to the origin registry (the machine's configured registry is the
+read-only mirror) and run:
+
+```sh
+npm login --registry https://registry.npmjs.org
+cd dsh-permanent-session-delete
+npm publish --registry https://registry.npmjs.org/
+```
+
+After a successful publish, change the index version's source to
+`{ "type": "npm" }`, bump `publishTimestamp` to the publish time, republish the
+index, and add the npm repo field to the awesome entry if desired.
+
+First-publish caveat: a new package can appear with a `0.0.0-stage` placeholder
+or a tarball that 404s for a few minutes. Verify `dist-tags.latest` and that the
+tarball downloads before announcing it, and ask the mirror to refetch with
+`curl -X PUT https://registry.npmmirror.com/dsh-permanent-session-delete/sync`.
+
+## Repository history
+
+The remote history was created through the GitHub API because this network could
+not reach `github.com` for a push. A local checkout that predates this runbook
+may not share that history; re-clone before making further commits.
